@@ -37,7 +37,6 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
   const [showBranchPass, setShowBranchPass] = useState<Record<string, boolean>>({});
   const [newBranchName, setNewBranchName] = useState('');
   const [newBranchPass, setNewBranchPass] = useState('');
-  const [showNewBranchPass, setShowNewBranchPass] = useState(false);
 
   const handleUpdate = () => {
     let updatedBranches = branches.map(b => {

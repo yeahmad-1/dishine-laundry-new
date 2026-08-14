@@ -1,6 +1,6 @@
 // src/components/security/LoginPortal.tsx
 import React, { useState } from 'react';
-import { WashingMachine, User, Lock, Shield, UserCog, Eye, EyeOff } from 'lucide-react';
+import { WashingMachine, User, Lock, UserCog, Eye, EyeOff } from 'lucide-react';
 
 interface LoginPortalProps {
   onLogin: (user: string, pass: string, role: 'owner' | 'staff') => void;

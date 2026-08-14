@@ -29,7 +29,7 @@ const App: React.FC = () => {
   // --- Global State ---
   const [isLoggedIn, setIsLoggedIn] = useState(sessionStorage.getItem('isLoggedIn') === 'true');
   const [userRole, setUserRole] = useState<'owner' | 'staff' | null>(sessionStorage.getItem('userRole') as any);
-  const [staffBranch, setStaffBranch] = useState(sessionStorage.getItem('staffBranch') || '');
+  const [, setStaffBranch] = useState(sessionStorage.getItem('staffBranch') || '');
   const [auth, setAuth] = useState<Auth>(getStorageAuth());
   const [staffAuth, setStaffAuth] = useState<Auth>(getStorageStaffAuth());
   const [masterKey, setMasterKey] = useState(getStorageMasterKey());
@@ -315,7 +315,7 @@ const handleLogin = (user: string, pass: string, role: 'owner' | 'staff') => {
               <section className="grid lg:grid-cols-2 gap-12 items-start mb-24 animate-in fade-in slide-in-from-top-4 duration-500">
                 <ServiceSelector 
                   serviceOptions={serviceOptions}
-                  onAddService={undefined}
+                  onAddService={handleAddService}
                   serviceCounts={serviceCounts}
                   onUpdateCount={updateCount}
                   setServiceCounts={setServiceCounts}
